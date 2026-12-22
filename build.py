@@ -1,26 +1,39 @@
 """Builds docs/ from content/. Usage: python build.py
 To edit a page, change content/<page>.html. To add one, add it to PROJECTS,
-write content/<slug>.html and put a square cover at docs/assets/cover-<slug>.webp.
+fill in its details, write content/<slug>.html and put a square cover at docs/assets/cover-<slug>.webp.
 Set the CONTACT_EMAIL environment variable to include an Email link on the Contact page."""
 import os,shutil
 from html import escape
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 URL='https://hansfritz.com'
-PROJECTS=[ # slug, title, year, description
- ('ready-hero-fit','Ready Hero Fit','2024','A VR fitness adventure.'),
- ('flappin','Flappin','2025','A VR take on Flappy Bird for Meta Quest.'),
- ('gorilla-vs-100','Gorilla vs 100','2025','A single-player VR prototype where you play as a massive gorilla.'),
- ('sword-reverie','Sword Reverie','2025','VR development and prototyping at Isekai Entertainment.'),
- ('cloudreach','Cloudreach','2024','A complete VR game created within four days.'),
- ('fantasy-fit','Fantasy Fit','2022','A VR fitness RPG inspired by Ring Fit.'),
- ('market-mania','Market Mania','2022','A language learning game in VR.')]
+PROJECTS=[ # slug, title, tier (featured/work/earlier), role on the homepage, description, facts, (button text, link)
+ ('ready-hero-fit','Ready Hero Fit','featured','Cofounder and VR developer','A sci-fi rowing adventure that makes exercise fun. In early access on Meta Quest.',
+  [('Role','Cofounder, VR developer'),('Platform','Meta Quest'),('Year','2024 to now')],
+  ('Get it on Meta Quest','https://www.meta.com/experiences/ready-hero-fit-rowing-fitness-adventure/7034595616641815/')),
+ ('sword-reverie','Sword Reverie','featured','VR developer and prototyper','An anime-style action game by Isekai Entertainment. I designed 16 player skills and contributed to a 9x increase in sales.',
+  [('Role','VR developer, prototyper'),('Studio','Isekai Entertainment'),('Platform','Meta Quest, Steam'),('Year','2025')],
+  ('View on Steam','https://store.steampowered.com/app/1377430/')),
+ ('flappin','Flappin','work','VR developer','Flappy Bird, played with your arms.',
+  [('Role','VR developer'),('Platform','Meta Quest'),('Year','2025')],
+  ('Get it on Meta Quest','https://www.meta.com/experiences/flappin/24515722991453223/')),
+ ('gorilla-vs-100','Gorilla vs 100','work','Lead developer','You are a giant gorilla. They are not.',
+  [('Role','Lead developer, technical designer'),('Platform','Meta Quest 2 and 3'),('Year','2025'),('Time','2 weeks'),('Built with','Unity')],
+  ('Get it on Meta Quest','https://www.meta.com/experiences/gorilla-vs-100/24190801483865205/')),
+ ('cloudreach','Cloudreach','work','Co-creator and VR developer','A block-stacking game made in four days.',
+  [('Role','Co-creator, VR developer'),('Platform','SideQuest'),('Year','2024'),('Time','4 days'),('Team','2 people')],
+  ('Get it on SideQuest','https://sidequestvr.com/app/20190/cloudreach')),
+ ('fantasy-fit','Fantasy Fit','earlier','Environments, training and music','A fitness RPG where exercises are your attacks.',
+  [('Role','Environments, abilities, training, music'),('Platform','VR'),('Year','2022'),('Time','4 weeks'),('Team','3 people')],None),
+ ('market-mania','Market Mania','earlier','Design, 3D modeling and music','A supermarket dash that teaches you a language.',
+  [('Role','Design, 3D modeling, music'),('Platform','VR'),('Year','2022'),('Time','1 week'),('Team','2 people')],None)]
 LINKS=[('LinkedIn','https://www.linkedin.com/in/hans-fritz-087203108/'),
  ('YouTube','https://www.youtube.com/@hansthefritz'),('GitHub','https://github.com/hjfritz')]
 if os.environ.get('CONTACT_EMAIL'): LINKS.append(('Email','mailto:'+os.environ['CONTACT_EMAIL']))
+else: print('WARNING: CONTACT_EMAIL is not set, so the Contact page has no Email link')
 SOCIAL='<ul class="social">\n'+''.join(f'<li><a href="{escape(u)}">{n}</a></li>\n' for n,u in LINKS)+'</ul>'
 def page(slug,title,desc,body,image,root='',index=True):
     cur=lambda s:' aria-current="page"' if s==slug else ''
-    nav=''.join(f'<a href="{root}{s}"{cur(s)}>{escape(t)}</a>\n' for s,t,_,_ in PROJECTS)
+    nav=''.join(f'<a href="{root}{s}"{cur(s)}>{escape(t)}</a>\n' for s,t,*_ in PROJECTS)
     path='' if slug=='index' else slug
     home=root or './'
     robots=f'<link rel="canonical" href="{URL}/{path}">' if index else '<meta name="robots" content="noindex">'
@@ -59,10 +72,22 @@ def page(slug,title,desc,body,image,root='',index=True):
 read=lambda s:open(f'content/{s}.html',encoding='utf8').read()
 top='<a class="top" href="#top">&uarr; Back to Top</a>'
 intro=read('intro')
-covers=intro+'<div class="covers">\n'+''.join(f'<a class="cover" href="{s}"><img src="assets/cover-{s}.webp" alt="{escape(t)}" width="1200" height="1200"><span><small>{y}</small>{escape(t)}</span></a>\n' for s,t,y,_ in PROJECTS)+'</div>\n'+top
-page('index','Hans Fritz','Hans Fritz builds VR that helps people learn, move and get organized.',covers,'cover-flappin.webp')
-for s,t,y,d in PROJECTS:
-    page(s,f'Hans Fritz - {t}',d,f'<h1>{escape(t)}</h1>\n'+read(s)+top,f'cover-{s}.webp')
+def card(p):
+    s,t,tier,role,desc=p[:5]
+    return f'''<a class="card" href="{s}">
+<img src="assets/cover-{s}.webp" alt="" width="600" height="600">
+<div><h3>{escape(t)}</h3>
+<p class="role">{escape(role)}</p>
+<p>{escape(desc)}</p></div>
+</a>
+'''
+def group(tier): return f'<div class="cards {tier}">\n'+''.join(card(p) for p in PROJECTS if p[2]==tier)+'</div>\n'
+home=intro+'<h2 class="sr">Featured work</h2>\n'+group('featured')+'<h2 class="label">More projects</h2>\n'+group('work')+'<h2 class="label">Earlier work</h2>\n'+group('earlier')
+page('index','Hans Fritz','Hans Fritz builds VR that helps people learn, move and get organized.',home,'cover-ready-hero-fit.webp')
+for s,t,tier,role,desc,facts,button in PROJECTS:
+    head=f'<h1>{escape(t)}</h1>\n<p class="lede">{escape(desc)}</p>\n<dl class="facts">\n'+''.join(f'<div><dt>{k}</dt><dd>{escape(v)}</dd></div>\n' for k,v in facts)+'</dl>\n'
+    if button: head+=f'<p><a class="button" href="{escape(button[1])}" target="_blank" rel="noopener">{escape(button[0])}</a></p>\n'
+    page(s,f'Hans Fritz - {t}',desc,f'<article class="project">\n{head}{read(s)}{top}\n</article>',f'cover-{s}.webp')
 page('contact','Hans Fritz - Contact','Get in touch with Hans Fritz.','<h1>Contact</h1>\n'+read('contact')+SOCIAL,'contact-1.webp')
 page('404','Hans Fritz - Not found','Page not found.','<h1>Page not found</h1><p class="center"><a href="/">See my work</a></p>','cover-flappin.webp','/',False)
 open('docs/work.html','w').write('<!DOCTYPE html><title>Hans Fritz</title><link rel="canonical" href="https://hansfritz.com/"><meta http-equiv="refresh" content="0;url=./"><a href="./">Hans Fritz</a>\n')

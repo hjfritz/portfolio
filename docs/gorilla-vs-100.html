@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hans Fritz - Gorilla vs 100</title>
-<meta name="description" content="A single-player VR prototype where you play as a massive gorilla.">
+<meta name="description" content="You are a giant gorilla. They are not.">
 <link rel="canonical" href="https://hansfritz.com/gorilla-vs-100">
 <meta property="og:title" content="Hans Fritz - Gorilla vs 100">
-<meta property="og:description" content="A single-player VR prototype where you play as a massive gorilla.">
+<meta property="og:description" content="You are a giant gorilla. They are not.">
 <meta property="og:image" content="https://hansfritz.com/assets/cover-gorilla-vs-100.webp">
 <link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="style.css">
@@ -20,9 +20,9 @@
 <nav>
 <a class="work" href="./">Work</a>
 <a href="ready-hero-fit">Ready Hero Fit</a>
+<a href="sword-reverie">Sword Reverie</a>
 <a href="flappin">Flappin</a>
 <a href="gorilla-vs-100" aria-current="page">Gorilla vs 100</a>
-<a href="sword-reverie">Sword Reverie</a>
 <a href="cloudreach">Cloudreach</a>
 <a href="fantasy-fit">Fantasy Fit</a>
 <a href="market-mania">Market Mania</a>
@@ -30,29 +30,37 @@
 </nav>
 </header>
 <main>
+<article class="project">
 <h1>Gorilla vs 100</h1>
-<figure style="width:36%"><img src="assets/gorilla-vs-100-1.webp" width="1024" height="1024" alt="Gorilla vs 100" loading="lazy"></figure>
-<div class="text">
-<p><a href="https://www.meta.com/experiences/gorilla-vs-100/24190801483865205/" target="_blank" rel="noopener">Meta Quest Store Link</a></p>
+<p class="lede">You are a giant gorilla. They are not.</p>
+<dl class="facts">
+<div><dt>Role</dt><dd>Lead developer, technical designer</dd></div>
+<div><dt>Platform</dt><dd>Meta Quest 2 and 3</dd></div>
+<div><dt>Year</dt><dd>2025</dd></div>
+<div><dt>Time</dt><dd>2 weeks</dd></div>
+<div><dt>Built with</dt><dd>Unity</dd></div>
+</dl>
+<p><a class="button" href="https://www.meta.com/experiences/gorilla-vs-100/24190801483865205/" target="_blank" rel="noopener">Get it on Meta Quest</a></p>
+<figure><img src="assets/gorilla-vs-100-2.webp" width="1920" height="1080" alt="Gorilla vs 100 gameplay"></figure>
+<h2>The idea</h2>
+<p>Waves of tiny humans keep coming, and you punch and throw your way through them. I had two weeks to make that feel as big and as silly as it sounds.</p>
+<h2>What I did</h2>
+<ul>
+<li><strong>Movement:</strong> adapted the open-source Gorilla Tag locomotion for combat, tuning weight, hand stickiness and jumping so you feel powerful</li>
+<li><strong>Combat:</strong> built physics-based punching and throwing, with ragdolls that send people flying</li>
+<li><strong>Scale:</strong> used controller feedback, animation timing, sound and object sizes to make you feel enormous</li>
+<li><strong>Pacing:</strong> designed short, replayable rounds that get more intense as they go</li>
+<li><strong>Environment:</strong> built a jungle arena that feels small around you, and optimized it to stay smooth on Quest</li>
+</ul>
+<div class="video tall"><iframe src="https://www.youtube-nocookie.com/embed/w1T2AbGPuUk" title="Gorilla vs 100 trailer" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+<div class="shots">
+<img src="assets/gorilla-vs-100-3.webp" width="1920" height="1080" alt="Gorilla vs 100 gameplay" loading="lazy">
+<img src="assets/gorilla-vs-100-4.webp" width="1920" height="1080" alt="Gorilla vs 100 gameplay" loading="lazy">
+<img src="assets/gorilla-vs-100-5.webp" width="1920" height="1080" alt="Gorilla vs 100 gameplay" loading="lazy">
+<img src="assets/gorilla-vs-100-6.webp" width="1920" height="1080" alt="Gorilla vs 100 gameplay" loading="lazy">
 </div>
-<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/w1T2AbGPuUk" title="Gorilla vs 100 video" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>
-<div class="text">
-<h3 class="left">Gorilla vs 100 – Lead Developer / Technical Designer</h3>
-<p class="left">Platform: Meta Quest 2 &amp; 3<br>Engine: Unity (URP, XR Interaction Toolkit)<br>Role: Systems Programmer, Gameplay Designer, Environment Designer<br>Timeframe: April 2025 (2 weeks)</p>
-<p class="left">Gorilla vs 100 is a single-player VR prototype where you play as a massive gorilla fending off waves of tiny human NPCs. Built for standalone VR, the game focuses on exaggerated physicality, satisfying combat, and a strong sense of scale and presence.</p>
-<h3 class="left">Key Contributions</h3>
-<p class="left">Locomotion Integration &amp; Tuning:<br>Adapted the open-source Gorilla Tag locomotion system for use in a combat-heavy single-player setting. Modified parameters such as movement weight, hand stickiness, and jump responsiveness to amplify the gorilla’s sense of power and control.</p>
-<p class="left">Punching &amp; Combat Mechanics:<br>Developed physics-based punching and throwing interactions that let players launch human NPCs with force and flair. Tuned hit reactions, ragdoll physics, and hit detection to maximize impact and spectacle.</p>
-<p class="left">Feeling of Scale &amp; Presence:<br>Focused heavily on reinforcing the gorilla's size and strength through controller feedback, environmental scale, animation timing, and sound design. Everything from object sizes to punch force was calibrated to enhance the fantasy of being a towering, unstoppable creature.</p>
-<p class="left">Game Loop &amp; Encounter Design:<br>Designed short, replayable rounds where the player defends against swarms of NPCs with increasing intensity. Balanced pacing, enemy behaviors, and environment layout to encourage physical engagement and flow-state play.</p>
-<p class="left">Environment Design &amp; Optimization:<br>Built a jungle-like arena scaled to feel small beneath the gorilla’s presence. Optimized assets and physics for smooth performance on Meta Quest headsets, maintaining responsiveness and stability even during chaotic action scenes.</p>
-</div>
-<figure><img src="assets/gorilla-vs-100-2.webp" width="1920" height="1080" alt="Gorilla vs 100" loading="lazy"></figure>
-<figure><img src="assets/gorilla-vs-100-3.webp" width="1920" height="1080" alt="Gorilla vs 100" loading="lazy"></figure>
-<figure><img src="assets/gorilla-vs-100-4.webp" width="1920" height="1080" alt="Gorilla vs 100" loading="lazy"></figure>
-<figure><img src="assets/gorilla-vs-100-5.webp" width="1920" height="1080" alt="Gorilla vs 100" loading="lazy"></figure>
-<figure><img src="assets/gorilla-vs-100-6.webp" width="1920" height="1080" alt="Gorilla vs 100" loading="lazy"></figure>
 <a class="top" href="#top">&uarr; Back to Top</a>
+</article>
 </main>
 </div>
 </body>
