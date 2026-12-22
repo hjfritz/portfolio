@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hans Fritz - Sword Reverie</title>
+<meta name="description" content="VR development and prototyping at Isekai Entertainment.">
+<link rel="canonical" href="https://hansfritz.com/sword-reverie">
+<meta property="og:title" content="Hans Fritz - Sword Reverie">
+<meta property="og:description" content="VR development and prototyping at Isekai Entertainment.">
+<meta property="og:image" content="https://hansfritz.com/assets/cover-sword-reverie.webp">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<div class="site">
+<header>
+<a class="logo" href="./">Hans Fritz</a>
+<input type="checkbox" id="menu" aria-label="Show menu"><label class="burger" for="menu" aria-hidden="true">&#9776;</label>
+<nav>
+<a class="work" href="./">Work</a>
+<a href="flappin">Flappin</a>
+<a href="gorilla-vs-100">Gorilla vs 100</a>
+<a href="sword-reverie" aria-current="page">Sword Reverie</a>
+<a href="ready-hero-fit">Ready Hero Fit</a>
+<a href="cloudreach">Cloudreach</a>
+<a href="fantasy-fit">Fantasy Fit</a>
+<a href="market-mania">Market Mania</a>
+<a class="contact" href="contact">Contact</a>
+</nav>
+</header>
+<main>
+<h1>Sword Reverie</h1>
+<div class="row">
+<div style="flex:83">
+<figure><img src="assets/sword-reverie-1.webp" width="1920" height="1080" alt="Sword Reverie" loading="lazy"></figure>
+</div>
+<div style="flex:117">
+<div class="text">
+<h3>VR Developer / Prototyper<br>at Isekai Entertainment</h3>
+</div>
+</div>
+</div>
+<div class="text">
+<h3>Achievements:</h3>
+<p>- Helped publish game to Meta Quest Store<br>- Contributed to a 9x increase in sales from 2023-2024<br>- Contributed to a 24% increase in time spent in game<br>- Ran QA testing, version control, and organized outsourcing efforts<br>- Designed, prototyped, and refined 16 new player skills</p>
+</div>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/QJM_iw_Ys6g" title="Sword Reverie video" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+<div class="text">
+<p class="left">For <a href="https://store.steampowered.com/news/app/1377430/view/4705787971873516316" target="_blank" rel="noopener"><u>Sword Reverie</u></a>, I have worked to prototype new game features, and then polish and implement them for publishing. This has included overhauling the Player's heads up display, the enemy's health bar system, and an entirely new array of abilities and skills for the player to use during gameplay. All of these are now in the published version of the game, and I look forward to the new features I am working on being pushed out very soon!</p>
+</div>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/kqtnkFm5OPs" title="Sword Reverie video" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+<div class="text">
+<h2>Design Process</h2>
+</div>
+<div class="text">
+<p class="left">I started out by mapping out what different utilities the player would need to use while fighting. Most simply they would need to damage the enemy, sure, but how else could the player affect the enemy? We want to be able to push, pull, and restrain the enemy - so that was a great starting place from which to start coming up with a whole slew of ideas to try out.</p>
+<p class="left">With a giant list of ideas to test, it was time to prototype and see what worked and what didn't. This process continued, through culling the ideas that weren't as good, to refining those that got good feedback, until we had landed on a suite of skills that were delightful and also complimented each other in battle.</p>
+</div>
+<div class="text">
+<h3>Designing the Waterbeam</h3>
+<p class="left">I'll walk through one of the more difficult skills as an example.</p>
+<p class="left">I initially took inspiration from several locations: A firehose, Avatar the Last Airbender's waterbending, and Tom and Jerry cartoon fights.</p>
+</div>
+<figure><img src="assets/sword-reverie-2.webp" width="743" height="737" alt="Sword Reverie" loading="lazy"></figure>
+<div class="text">
+<p class="left">I broke down how I wanted it to work: <u>A stream of water is projected from the player, knocking back enemies in its path and lending the wet debuff</u>. From there I had to figure out how to make it work! I already had an understanding of how the enemy worked in the game, but it was more complicated to work with the interaction of a continuous beam with discrete effects depending on the length of contact.</p>
+<p class="left">After some trial and error, I landed on creating many different projectiles that launched out depending on the direction in which the player was looking (I wanted them to feel in control of the direction).</p>
+</div>
+<figure><img src="assets/sword-reverie-3.webp" width="655" height="479" alt="Sword Reverie" loading="lazy"></figure>
+<div class="video"><video controls preload="none" poster="assets/sword-reverie-clip-1-poster.webp" src="assets/sword-reverie-clip-1.mp4"></video></div>
+<a class="top" href="#top">&uarr; Back to Top</a>
+</main>
+</div>
+</body>
+</html>
