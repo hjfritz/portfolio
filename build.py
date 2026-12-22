@@ -7,10 +7,10 @@ from html import escape
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 URL='https://hansfritz.com'
 PROJECTS=[ # slug, title, year, description
+ ('ready-hero-fit','Ready Hero Fit','2024','A VR fitness adventure.'),
  ('flappin','Flappin','2025','A VR take on Flappy Bird for Meta Quest.'),
  ('gorilla-vs-100','Gorilla vs 100','2025','A single-player VR prototype where you play as a massive gorilla.'),
  ('sword-reverie','Sword Reverie','2025','VR development and prototyping at Isekai Entertainment.'),
- ('ready-hero-fit','Ready Hero Fit','2024','A VR fitness adventure.'),
  ('cloudreach','Cloudreach','2024','A complete VR game created within four days.'),
  ('fantasy-fit','Fantasy Fit','2022','A VR fitness RPG inspired by Ring Fit.'),
  ('market-mania','Market Mania','2022','A language learning game in VR.')]
@@ -58,8 +58,9 @@ def page(slug,title,desc,body,image,root='',index=True):
     open(f'docs/{slug}.html','w',encoding='utf8',newline='\n').write(html)
 read=lambda s:open(f'content/{s}.html',encoding='utf8').read()
 top='<a class="top" href="#top">&uarr; Back to Top</a>'
-covers='<div class="covers">\n'+''.join(f'<a class="cover" href="{s}"><img src="assets/cover-{s}.webp" alt="{escape(t)}" width="1200" height="1200"><span><small>{y}</small>{escape(t)}</span></a>\n' for s,t,y,_ in PROJECTS)+'</div>\n'+top
-page('index','Hans Fritz','Hans Fritz, VR developer. Games and prototypes built in Unity.',covers,'cover-flappin.webp')
+intro=read('intro')
+covers=intro+'<div class="covers">\n'+''.join(f'<a class="cover" href="{s}"><img src="assets/cover-{s}.webp" alt="{escape(t)}" width="1200" height="1200"><span><small>{y}</small>{escape(t)}</span></a>\n' for s,t,y,_ in PROJECTS)+'</div>\n'+top
+page('index','Hans Fritz','Hans Fritz builds VR that helps people learn, move and get organized.',covers,'cover-flappin.webp')
 for s,t,y,d in PROJECTS:
     page(s,f'Hans Fritz - {t}',d,f'<h1>{escape(t)}</h1>\n'+read(s)+top,f'cover-{s}.webp')
 page('contact','Hans Fritz - Contact','Get in touch with Hans Fritz.','<h1>Contact</h1>\n'+read('contact')+SOCIAL,'contact-1.webp')
