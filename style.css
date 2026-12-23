@@ -31,6 +31,10 @@ main{min-width:0;padding-bottom:60px}
 .earlier .card img{width:120px;flex:none;border-radius:14px}
 .earlier .card h3{margin-top:0}
 .label{font-size:22px;font-weight:500;text-transform:none;text-align:left;margin:56px 16px 14px}
+.skills{margin:0;padding:0 16px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px 28px}
+.skills dt{color:#eee;font-weight:500;margin-bottom:4px}
+.skills dd{margin:0;color:#aaa;font-size:17px}
+.resume{margin:36px 16px 0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
 h1{color:#eee;font-size:clamp(32px,4vw,50px);line-height:1.2;font-weight:400;text-transform:uppercase;text-align:center;margin:64px 16px 60px}
 h2{color:#eee;font-size:32px;line-height:1.2;font-weight:400;text-transform:uppercase;text-align:center;margin:0 0 16px}
@@ -93,5 +97,5 @@ figure{width:auto!important}
 .cards.work{grid-template-columns:1fr 1fr}
 .project{padding:0 20px}.project h1{margin:24px 0 8px}
 }
-@media(max-width:540px){.featured,.earlier,.cards.work,.project .stats{grid-template-columns:1fr}.earlier .card img{width:96px}}
+@media(max-width:540px){.featured,.earlier,.cards.work,.skills,.project .stats{grid-template-columns:1fr}.earlier .card img{width:96px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

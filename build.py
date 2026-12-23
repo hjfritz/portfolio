@@ -8,7 +8,7 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 URL='https://hansfritz.com'
 PROJECTS=[ # slug, title, tier (featured/work/earlier), role on the homepage, description, facts, (button text, link)
  ('ready-hero-fit','Ready Hero Fit','featured','Cofounder and VR developer','A sci-fi rowing adventure that makes exercise fun. In early access on Meta Quest.',
-  [('Role','Cofounder, VR developer'),('Platform','Meta Quest'),('Year','2024 to now')],
+  [('Role','Cofounder, VR developer'),('Platform','Meta Quest'),('Year','2022 to now')],
   ('Get it on Meta Quest','https://www.meta.com/experiences/ready-hero-fit-rowing-fitness-adventure/7034595616641815/')),
  ('sword-reverie','Sword Reverie','featured','VR developer and prototyper','An anime-style action game by Isekai Entertainment. I designed 16 player skills and contributed to a 9x increase in sales.',
   [('Role','VR developer, prototyper'),('Studio','Isekai Entertainment'),('Platform','Meta Quest, Steam'),('Year','2025')],
@@ -26,7 +26,7 @@ PROJECTS=[ # slug, title, tier (featured/work/earlier), role on the homepage, de
   [('Role','Environments, abilities, training, music'),('Platform','VR'),('Year','2022'),('Time','4 weeks'),('Team','3 people')],None),
  ('market-mania','Market Mania','earlier','Design, 3D modeling and music','A supermarket dash that teaches you a language.',
   [('Role','Design, 3D modeling, music'),('Platform','VR'),('Year','2022'),('Time','1 week'),('Team','2 people')],None)]
-LINKS=[('LinkedIn','https://www.linkedin.com/in/hans-fritz-087203108/'),
+LINKS=[('LinkedIn','https://www.linkedin.com/in/hans-fritz-xr'),
  ('YouTube','https://www.youtube.com/@hansthefritz'),('GitHub','https://github.com/hjfritz')]
 if os.environ.get('CONTACT_EMAIL'): LINKS.append(('Email','mailto:'+os.environ['CONTACT_EMAIL']))
 else: print('WARNING: CONTACT_EMAIL is not set, so the Contact page has no Email link')
@@ -59,6 +59,7 @@ def page(slug,title,desc,body,image,root='',index=True):
 <nav>
 <a class="work" href="{home}"{cur('index')}>Work</a>
 {nav}<a class="contact" href="{root}contact"{cur('contact')}>Contact</a>
+<a href="{root}Hans-Fritz-Resume.pdf">Resume</a>
 </nav>
 </header>
 <main>
@@ -82,13 +83,13 @@ def card(p):
 </a>
 '''
 def group(tier): return f'<div class="cards {tier}">\n'+''.join(card(p) for p in PROJECTS if p[2]==tier)+'</div>\n'
-home=intro+'<h2 class="sr">Featured work</h2>\n'+group('featured')+'<h2 class="label">More projects</h2>\n'+group('work')+'<h2 class="label">Earlier work</h2>\n'+group('earlier')
-page('index','Hans Fritz','Hans Fritz builds VR that helps people learn, move and get organized.',home,'cover-ready-hero-fit.webp')
+home=intro+'<h2 class="sr">Featured work</h2>\n'+group('featured')+'<h2 class="label">More projects</h2>\n'+group('work')+'<h2 class="label">Earlier work</h2>\n'+group('earlier')+read('skills')
+page('index','Hans Fritz - XR Unity Developer','Hans Fritz is an XR Unity developer who builds VR that helps people learn, move and get organized.',home,'cover-ready-hero-fit.webp')
 for s,t,tier,role,desc,facts,button in PROJECTS:
     head=f'<h1>{escape(t)}</h1>\n<p class="lede">{escape(desc)}</p>\n<dl class="facts">\n'+''.join(f'<div><dt>{k}</dt><dd>{escape(v)}</dd></div>\n' for k,v in facts)+'</dl>\n'
     if button: head+=f'<p><a class="button" href="{escape(button[1])}" target="_blank" rel="noopener">{escape(button[0])}</a></p>\n'
     page(s,f'Hans Fritz - {t}',desc,f'<article class="project">\n{head}{read(s)}{top}\n</article>',f'cover-{s}.webp')
-page('contact','Hans Fritz - Contact','Get in touch with Hans Fritz.','<h1>Contact</h1>\n'+read('contact')+SOCIAL,'contact-1.webp')
+page('contact','Hans Fritz - Contact','Get in touch with Hans Fritz.','<h1>Contact</h1>\n'+read('contact')+SOCIAL+'<p class="center resume"><a class="button" href="Hans-Fritz-Resume.pdf">See my resume (PDF)</a></p>','contact-1.webp')
 page('404','Hans Fritz - Not found','Page not found.','<h1>Page not found</h1><p class="center"><a href="/">See my work</a></p>','cover-flappin.webp','/',False)
 open('docs/work.html','w').write('<!DOCTYPE html><title>Hans Fritz</title><link rel="canonical" href="https://hansfritz.com/"><meta http-equiv="refresh" content="0;url=./"><a href="./">Hans Fritz</a>\n')
 open('docs/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{URL}/{p}</loc></url>' for p in ['']+[x[0] for x in PROJECTS]+['contact'])+'</urlset>\n')
