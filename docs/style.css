@@ -16,7 +16,8 @@ nav .contact{margin-top:38px}
 main{min-width:0;padding-bottom:60px}
 .cards{display:grid;gap:36px 20px;padding:8px 16px}
 .featured{grid-template-columns:1fr 1fr}
-.cards.work{grid-template-columns:repeat(3,1fr)}
+.cards.work{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1200px){.cards.work{grid-template-columns:1fr 1fr}}
 .earlier{grid-template-columns:1fr 1fr}
 .card{color:#aaa;text-decoration:none;min-width:0}
 .card img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:20px;background:#2c2c2c;transition:filter .2s}
