@@ -36,7 +36,6 @@ else: print('WARNING: CONTACT_EMAIL is not set, so the Contact page has no Email
 SOCIAL='<ul class="social">\n'+''.join(f'<li><a href="{escape(u)}">{n}</a></li>\n' for n,u in LINKS)+'</ul>'
 def page(slug,title,desc,body,image,root='',index=True):
     cur=lambda s:' aria-current="page"' if s==slug else ''
-    nav=''.join(f'<a href="{root}{s}"{cur(s)}>{escape(t)}</a>\n' for s,t,*_ in PROJECTS)
     path='' if slug=='index' else slug
     home=root or './'
     robots=f'<link rel="canonical" href="{URL}/{path}">' if index else '<meta name="robots" content="noindex">'
@@ -55,26 +54,28 @@ def page(slug,title,desc,body,image,root='',index=True):
 <link rel="stylesheet" href="{root}style.css">
 </head>
 <body id="top">
-<div class="site">
 <header>
 <a class="logo" href="{home}">Hans Fritz</a>
-<input type="checkbox" id="menu" aria-label="Show menu"><label class="burger" for="menu" aria-hidden="true">&#9776;</label>
 <nav>
-<a class="work" href="{home}"{cur('index')}>Work</a>
-{nav}<a class="contact" href="{root}contact"{cur('contact')}>Contact</a>
-<a href="{root}Hans-Fritz-Resume.pdf">Resume</a>
+<a href="{home}#work"{cur('index')}>Work</a>
+<a href="{root}resume"{cur('resume')}>Resume</a>
+<a href="{root}contact"{cur('contact')}>Contact</a>
 </nav>
 </header>
 <main>
 {body}
 </main>
-</div>
 </body>
 </html>
 '''
     open(f'docs/{slug}.html','w',encoding='utf8',newline='\n').write(html)
 read=lambda s:open(f'content/{s}.html',encoding='utf8').read()
-top='<a class="top" href="#top">&uarr; Back to Top</a>'
+def following(slug):
+    order=[p for p in PROJECTS]; i=[p[0] for p in order].index(slug); s,t,_,role,desc=order[(i+1)%len(order)][:5]
+    return f'''<a class="next" href="{s}">
+<img src="assets/cover-{s}.webp" alt="" width="600" height="600" loading="lazy">
+<span><small>Next project</small><b>{escape(t)}</b>{escape(desc)}</span>
+</a>'''
 intro=read('intro')
 def card(p):
     s,t,tier,role,desc=p[:5]
@@ -86,16 +87,22 @@ def card(p):
 </a>
 '''
 def group(tier): return f'<div class="cards {tier}">\n'+''.join(card(p) for p in PROJECTS if p[2]==tier)+'</div>\n'
-home=intro+'<h2 class="sr">Featured work</h2>\n'+group('featured')+'<h2 class="label">More projects</h2>\n'+group('work')+'<h2 class="label">Earlier work</h2>\n'+group('earlier')+read('skills')
+home=intro+'<h2 class="sr" id="work">Featured work</h2>\n'+group('featured')+'<h2 class="label">More projects</h2>\n'+group('work')+'<h2 class="label">Earlier work</h2>\n'+group('earlier')+read('skills')
 page('index','Hans Fritz - XR Unity Developer','Hans Fritz is an XR Unity developer who builds VR that helps people learn, move and get organized.',home,'cover-ready-hero-fit.webp')
 for s,t,tier,role,desc,facts,button in PROJECTS:
     head=f'<h1>{escape(t)}</h1>\n<p class="lede">{escape(desc)}</p>\n<dl class="facts">\n'+''.join(f'<div><dt>{k}</dt><dd>{escape(v)}</dd></div>\n' for k,v in facts)+'</dl>\n'
     if button: head+=f'<p><a class="button" href="{escape(button[1])}" target="_blank" rel="noopener">{escape(button[0])}</a></p>\n'
-    page(s,f'Hans Fritz - {t}',desc,f'<article class="project">\n{head}{read(s)}{top}\n</article>',f'cover-{s}.webp')
-page('contact','Hans Fritz - Contact','Get in touch with Hans Fritz.','<h1>Contact</h1>\n'+read('contact')+SOCIAL+'<p class="center resume"><a class="button" href="Hans-Fritz-Resume.pdf">See my resume (PDF)</a></p>','contact-1.webp')
-page('404','Hans Fritz - Not found','Page not found.','<h1>Page not found</h1><p class="center"><a href="/">See my work</a></p>','cover-flappin.webp','/',False)
+    page(s,f'Hans Fritz - {t}',desc,f'<article class="project">\n{head}{read(s)}{following(s)}\n</article>',f'cover-{s}.webp')
+# The resume page and the PDF both come from resume/resume.html. After editing it, run resume/make_resume.py too.
+cv=open('resume/resume.html',encoding='utf8').read().split('<body>')[1].split('</body>')[0]
+email=os.environ.get('CONTACT_EMAIL')
+cv=cv.replace('{{EMAIL}}',email) if email else cv.replace('<a href="mailto:{{EMAIL}}">{{EMAIL}}</a> | ','')
+cv=cv.replace('\n\n<h2>','\n<p class="actions"><a class="button" href="Hans-Fritz-Resume.pdf" download>Download PDF</a></p>\n\n<h2>',1)
+page('resume','Hans Fritz - Resume','Resume of Hans Fritz, XR Unity developer.',f'<article class="project cv">{cv}</article>','contact-1.webp')
+page('contact','Hans Fritz - Contact','Get in touch with Hans Fritz.',read('contact').replace('{{LINKS}}',SOCIAL),'contact-1.webp')
+page('404','Hans Fritz - Not found','Page not found.','<article class="project"><h1>Page not found</h1><p><a class="button" href="/">See my work</a></p></article>','cover-flappin.webp','/',False)
 open('docs/work.html','w').write('<!DOCTYPE html><title>Hans Fritz</title><link rel="canonical" href="https://hansfritz.com/"><meta http-equiv="refresh" content="0;url=./"><a href="./">Hans Fritz</a>\n')
-open('docs/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{URL}/{p}</loc></url>' for p in ['']+[x[0] for x in PROJECTS]+['contact'])+'</urlset>\n')
-open('docs/favicon.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#222"/><path d="M6 7v18M14 7v18M6 16h8M19 25V7h8M19 16h7" stroke="#eee" stroke-width="3" fill="none"/></svg>')
+open('docs/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{URL}/{p}</loc></url>' for p in ['']+[x[0] for x in PROJECTS]+['resume','contact'])+'</urlset>\n')
+open('docs/favicon.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#13232f"/><path d="M6 7v18M14 7v18M6 16h8M19 25V7h8M19 16h7" stroke="#d6eb45" stroke-width="3" fill="none"/></svg>')
 shutil.copy('style.css','docs/style.css')
 print('built docs/')
